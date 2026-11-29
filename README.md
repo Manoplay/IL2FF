@@ -12,7 +12,7 @@ IL2FF is a .NET to LittleBigPlanet (FF) transpiler.
 * Samples: Some samples to demonstrate IL2FF capabilities
 
 ## Build
-This project depends on [CwLibNet](https://github.com/Manoplay/CwLibNet), which must be added to the project through the integrated Submodule, this means, if you clone the project without `--recurse-submodules`, you should execute the following:
+This project depends on [CwLibNet](https://github.com/Manoplay/CwLibNet), which must be added to the project through the integrated Submodule, this means, if you clone the project without `--recurse-submodules`, you have to run the following commands:
 ```bash
 git submodule init
 git submodule update
@@ -28,9 +28,9 @@ In this document, the second form will be used.
 ### Generating the game library
 This step is mandatory and must be performed at least once.
 
-Locate your game files, particularly `data.sdat` and `output/blurayguids.map`. The first one must be first decrypted using RPCS3. The decrypted file will now be referred to as the FARC, while the blurayguids as the MAP.
+Locate your game files, particularly `data.sdat` and `output/blurayguids.map`. The first one must be first decrypted using RPCS3. The decrypted `data.sdat` will now be referred to as the FARC, while the blurayguids as the MAP.
 
-After you have both the FARC and the MAP ready, open a terminal window in the directory where you want your library to be located.
+When you have both the FARC and the MAP ready, open a terminal window in the directory where you want your library to be located.
 
 The command below can now be executed:
 `il2ff.exe genlib <path-to-map> <path-to-farc>`
@@ -38,12 +38,14 @@ The command below can now be executed:
 The library is now built and it's in the file `LittleBigPlanet.dll`
 
 ### Creating a script
-You need to create an assembly with at least one class annotated with `Entrypoint`.
+You need to create an assembly with at least one class annotated with `Entrypoint` and `Guid`.
 For example:
 ```csharp
 using LittleBigPlanet;
+using Native;
 
 [Entrypoint(revision = 626, branchID = 19524, branchRevision = 23)]
+[Native.Guid(value = ###)]
 public class Sample: Thing {}
 ```
 
@@ -59,4 +61,4 @@ I almost forgot that section in the first commit of the project. There are some 
 * Apple - most of the FishLib project (the library for handling FishFingers files) is inspired to a his private project and the idea of working with Dotnet would never have existed without him. And yes, many functions are just theirs.
 * Disko - for providing base code for CwLibNet.
 
-So a big **Thank you** is for the people mentioned here! Without you, the project would have never existed.
+So a big **Thank you** for the people mentioned here! Without you, this project would have never existed.
