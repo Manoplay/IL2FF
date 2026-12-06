@@ -16,7 +16,7 @@ switch (command)
         if (args.Length < 2)
         {
             Console.WriteLine("E: Invalid syntax for 'compile'.");
-            Console.WriteLine("Usage: fishcc compile <file.dll> [out_dir]");
+            Console.WriteLine("Usage: il2ff compile <file.dll> [out_dir]");
             return 1;
         }
         var outputDir = args.Length > 2 ? args[2] : Directory.GetCurrentDirectory();
@@ -90,7 +90,7 @@ switch (command)
         if (args.Length < 2)
         {
             Console.WriteLine("E: Invalid syntax for 'genlib'.");
-            Console.WriteLine("Usage: fishcc genlib <map> <farc>");
+            Console.WriteLine("Usage: il2ff genlib <map> <farc>");
             return 1;
         }
 
@@ -109,9 +109,9 @@ switch (command)
 static void PrintUsage()
 {
     Console.WriteLine("Usage:");
-    Console.WriteLine("  fishcc compile <file.dll> [out_dir]          Convert a CIL assembly to FF scripts");
-    Console.WriteLine("  fishcc disasm <file.ff>                      Disassemble a Fish script");
-    Console.WriteLine("  fishcc genlib <map> <farc>                   Generate the core library from the game data");
+    Console.WriteLine("  il2ff compile <file.dll> [out_dir]          Convert a CIL assembly to FF scripts");
+    Console.WriteLine("  il2ff disasm <file.ff>                      Disassemble a Fish script");
+    Console.WriteLine("  il2ff genlib <map> <farc>                   Generate the core library from the game data");
 }
 
 static int CompileAssembly(string inputDllPath, string outputDir = "")
